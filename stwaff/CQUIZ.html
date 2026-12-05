@@ -1,0 +1,326 @@
+
+
+
+<head>
+    <title>&#x1F52E;My Awesome Quiz!&#x1F52E;</title>
+    <link rel="stylesheet" href="./cool.css">
+</head>
+
+<body>
+   <div class="question">
+
+
+    <h1 class="title" id = "title">What is your name?</h1>
+
+    <div class="options">
+
+        <button id="0" onclick="clickAnswer(0)">jolly ranchers</button>
+        <button id="1" onclick="clickAnswer(1)">snickers</button>
+        <button id="2" onclick="clickAnswer(2)">starburst</button>
+        <button id="3" onclick="clickAnswer(3)">Kitkat</button>
+        <button id="4" onclick="clickAnswer(4)">Bob</button>
+        <button id="5" onclick="clickAnswer(5)">Hershey</button>
+        <button id="6" onclick="clickAnswer(6)">Haribo</button>
+    </div>
+    <div class="navigation">
+        <button onclick="next()" id = "nextButton">next</button>
+    </div>
+</div>
+
+
+<div id="result"></div>
+
+<div id="gifContainer"></div>
+
+
+<script>
+    let peeps = [
+
+        {
+         name : "Dipper", selects: 0, gifUrl: "https://media1.tenor.com/m/gaByFAaRE6UAAAAC/gravity-falls.gif"
+        },
+
+ {
+         name : "Mabel", selects: 0, gifUrl: "https://media1.tenor.com/m/weguX69ow-AAAAAd/mabel-pines-gravity-falls.gif"
+        },
+ {
+         name : "Ford", selects: 0, gifUrl: "https://media1.tenor.com/m/qZj3-pFKJa4AAAAC/stanford-pines-ford-pines.gif"
+        },
+ {
+         name : "Stan", selects: 0, gifUrl: "https://media1.tenor.com/m/7Qj4hj7p9rIAAAAC/gravity-falls-stanley.gif"
+        },
+ {
+         name : "Soos", selects: 0, gifUrl: "https://media1.tenor.com/m/yFVk-lQsy90AAAAC/party-glitter.gif"
+        },
+ {
+         name : "Wendy", selects: 0, gifUrl: "https://media1.tenor.com/m/7NPRf4vhg6AAAAAC/gravity-falls.gif"
+        },
+ {
+         name : "Bill", selects: 0, gifUrl: "https://media1.tenor.com/m/zKFeOhWVpCQAAAAC/gravity-falls-metal-gear.gif"
+        },
+ 
+
+
+
+    ]
+    let questions = [
+
+        {
+
+            title: "&#x1F52E;What Are You Reading?",
+            options: [
+                "Mystery novels",
+                "Romance Novels",
+                "Graphs",
+                "Magazines",
+                "Comics",
+                "Texts",
+                "Secrets"
+            ]    
+
+        },
+        {
+            title: "What do you do every day?",
+            options: [
+                "Explore",
+                "Work On My Sticker Collection",
+                "Science Experiments",
+                "Earn cash",
+                "Whatever comes up",
+                "Chill with my friends",
+                "Make drama"
+
+                
+
+
+
+
+
+            ]
+
+
+
+
+
+        },
+{
+            title: "What is cool ",
+            options: [
+                "My hat",
+                " My headbands",
+                "Science ",
+                "cash",
+                " video games",
+                "Relax time",
+                "3d items"
+                
+
+
+
+
+
+            ]
+
+
+
+
+
+        },{
+            title: "What do you like to eat?",
+            options: [
+                "Pancakes",
+                "Sprinkles",
+                "Jelly beans",
+                "Toffee peanuts",
+                "Nachos",
+                "Soft pretzels",
+                "dimensional energy"
+                
+
+
+
+
+
+            ]
+
+
+
+
+
+        },{
+            title: "What do you listen to?",
+            options: [
+                "Girl groups",
+                "Boy bands",
+                "classical",
+                "Mysterious music",
+                "Catchy hip hop",
+                "Indie Rock",
+                "annoying music"
+                
+
+
+
+
+
+            ]
+
+
+
+
+
+        },
+         
+        {
+
+            title: "What do you hate?",
+            options: [
+                "Laundry",
+                "Unicorns",
+                "pyramids",
+                "Taxes",
+                "My bday",
+                "Guitars",
+                "Tv static"
+            ]    
+
+        },
+        {
+
+            title: "What do you like to wear?",
+            options: [
+                "Hats",
+                "sweaters",
+                "Lab coats",
+                "Slippers",
+                "T shirts",
+                "Flannel",
+                "Bow ties"
+            ]    
+
+        },
+    ];
+
+    let questionIndex = 0;
+        
+
+    let answers = [];
+    for (let i = 0; i < questions.length; i++){
+        answers.push(-1);
+    }
+
+
+
+
+    let finalAnswer;
+    let finalGif;
+pageYOffset
+
+
+
+    function renderQuestion(){
+        document.getElementById("title").innerHTML = questions[questionIndex].title;
+        for (let i = 0;i<7;i++){
+            let answerElemental = document.getElementById(i);
+            answerElemental.innerText = questions[questionIndex].options[i];
+        
+            if (answers[questionIndex]==i){
+                answerElemental.style = "background-color: #8f4cb5"
+            }else{
+                answerElemental.style = "background-color: default"
+            }
+        }
+
+
+        if (questionIndex == questions.length - 1){
+            document.getElementById("nextButton").innerText = "Finished!";
+
+        }
+           else{
+
+            document.getElementById("nextButton").innerText = "Next";
+
+           }
+
+
+           if(finalAnswer){
+            document.getElementById("result").innerText = finalAnswer;
+            document.getElementById("gifContainer").innerHTML = `<img src='${finalGif}'/>`;
+           }
+
+    }
+    renderQuestion();
+
+
+    function next(){
+
+
+
+        if(questionIndex == questions.length - 1){
+            finish();
+            return;
+        }
+
+
+
+        if (answers[questionIndex] == -1){
+            alert("You need to answer the question, silly!")
+        }else{
+        questionIndex += 1  
+        };
+        renderQuestion();
+    };
+
+    function finish() {
+        for (let i = 0; i < answers.length;i++){
+            peeps[answers[i]].selects += 1;
+        }
+            console.log(peeps);
+
+            let highestClicks = 0;
+            let highestName = "";
+            let highestGif = "";
+            console.log("Here is the highest name.");
+            console.log(highestName);
+            for (let i = 0; i < peeps.length; i++){
+                if (peeps [i].selects > highestClicks){
+                    highestClicks= peeps[i].selects;
+                    highestName = peeps[i].name;
+                    highestGif = peeps[i].gifUrl
+                }
+            }
+            finalAnswer = highestName;
+            finalGif = highestGif;
+            console.log(finalAnswer);
+            renderQuestion();
+    }
+
+
+
+
+    function clickAnswer(currentAnswer){
+        answers[questionIndex] = currentAnswer;
+        renderQuestion();
+        console.log("Answer clicked!" + currentAnswer)
+    }
+
+
+
+
+</script>
+ 
+</body>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
